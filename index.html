@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards Matemática e Física</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f0f0f;
+color:white;
+text-align:center;
+}
+
+h1{
+margin:20px 0;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+gap:15px;
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+height:140px;
+perspective:1000px;
+cursor:pointer;
+}
+
+.inner{
+position:relative;
+width:100%;
+height:100%;
+transition:0.6s;
+transform-style:preserve-3d;
+}
+
+.card.virado .inner{
+transform:rotateY(180deg);
+}
+
+.front, .back{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+border-radius:12px;
+backface-visibility:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.front{
+background:#2980b9;
+}
+
+.back{
+background:#27ae60;
+transform:rotateY(180deg);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Flashcards Matemática + Física</h1>
+
+<div class="container" id="container"></div>
+
+<script>
+const cards = [
+["Função", "Relação que liga cada x a um único y"],
+["Função 1º grau", "f(x)=ax+b"],
+["Bhaskara", "x=(-b±√Δ)/2a"],
+["Delta", "b²-4ac"],
+["Soma das raízes", "-b/a"],
+["Produto das raízes", "c/a"],
+["Área triângulo", "(b·h)/2"],
+["Área círculo", "πr²"],
+["Pitágoras", "a²=b²+c²"],
+["Seno", "oposto/hipotenusa"],
+["Cosseno", "adjacente/hipotenusa"],
+["Tangente", "oposto/adjacente"],
+["Velocidade média", "ΔS/ΔT"],
+["Aceleração", "ΔV/ΔT"],
+["MRU", "Movimento com velocidade constante"],
+["MUV", "Movimento com aceleração constante"],
+["Torricelli", "V²=V0²+2aΔS"],
+["1ª Lei Newton", "Inércia"],
+["2ª Lei Newton", "F=ma"],
+["3ª Lei Newton", "Ação e reação"],
+["Peso", "P=mg"],
+["Trabalho", "T=F·d·cosθ"],
+["Potência", "P=T/Δt"],
+["Energia cinética", "mv²/2"],
+["Energia potencial", "mgh"],
+["Lei de Ohm", "V=R·I"],
+["Corrente elétrica", "I=Q/Δt"],
+["Resistência", "dificuldade da corrente passar"],
+["Gravidade", "g ≈ 9,8 m/s²"],
+["Carga elétrica", "Q = n·e"]
+];
+
+const container = document.getElementById("container");
+
+cards.forEach(([front, back])=>{
+const card = document.createElement("div");
+card.className = "card";
+
+card.innerHTML = `
+<div class="inner">
+<div class="front">${front}</div>
+<div class="back">${back}</div>
+</div>
+`;
+
+card.addEventListener("click", ()=>{
+card.classList.toggle("virado");
+});
+
+container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
